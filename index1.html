@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Ashu ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style1.css" />
+</head>
+<body>
+
+  <!-- ===== CANVAS FOR CONFETTI / FIREWORKS ===== -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- ===== AMBIENT FLOATING ELEMENTS ===== -->
+  <div id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- ===== BACKGROUND MUSIC ===== -->
+  <!-- Royalty-free birthday tune via data URI tone (generated in JS) -->
+
+  <!-- ================================================
+       SLIDE 1 – WELCOME
+  ================================================ -->
+  <section class="slide active" id="slide-1">
+    <div class="slide-inner glass-card">
+      <div class="sparkle-ring" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <h1 class="title-hero">Happy Birthday<br/><span class="name-accent">Ashu</span> ❤️</h1>
+      <p class="subtitle">A magical surprise awaits you...</p>
+      <button class="btn-glow" id="btn-start">✨ Start Surprise ✨</button>
+    </div>
+  </section>
+
+  <!-- ================================================
+       SLIDE 2 – BIRTHDAY CAKE
+  ================================================ -->
+  <section class="slide" id="slide-2">
+    <div class="slide-inner">
+      <h2 class="slide-title">Make a Wish! 🎂</h2>
+
+      <!-- SVG Cake -->
+      <div class="cake-wrap">
+        <svg id="cake-svg" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" aria-label="Birthday cake">
+          <!-- Plate -->
+          <ellipse cx="130" cy="215" rx="100" ry="14" fill="#f9c2d0" opacity="0.6"/>
+          <!-- Bottom tier -->
+          <rect x="40" y="160" width="180" height="55" rx="12" fill="#f7afc1"/>
+          <rect x="40" y="155" width="180" height="14" rx="7" fill="#f4c2d8"/>
+          <!-- Frosting drips bottom -->
+          <path d="M60,155 Q70,140 80,155 Q90,140 100,155 Q110,140 120,155 Q130,140 140,155 Q150,140 160,155 Q170,140 180,155 Q190,140 200,155" fill="none" stroke="white" stroke-width="7" stroke-linecap="round"/>
+          <!-- Middle tier -->
+          <rect x="60" y="110" width="140" height="50" rx="10" fill="#f9a8c9"/>
+          <rect x="60" y="105" width="140" height="12" rx="6" fill="#f7c2d8"/>
+          <!-- Frosting drips middle -->
+          <path d="M75,105 Q85,92 95,105 Q105,92 115,105 Q125,92 135,105 Q145,92 155,105 Q165,92 175,105 Q185,92 190,105" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/>
+          <!-- Top tier -->
+          <rect x="85" y="68" width="90" height="42" rx="9" fill="#fcbdd5"/>
+          <rect x="85" y="63" width="90" height="11" rx="5.5" fill="#f9d0e2"/>
+          <!-- Top frosting -->
+          <path d="M90,63 Q100,52 110,63 Q120,52 130,63 Q140,52 150,63 Q160,52 165,63" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
+          <!-- Sprinkles bottom tier -->
+          <rect x="70"  y="172" width="8" height="3" rx="1.5" fill="#ff6b9d" transform="rotate(-20,70,172)"/>
+          <rect x="100" y="180" width="8" height="3" rx="1.5" fill="#ffb347" transform="rotate(15,100,180)"/>
+          <rect x="140" y="175" width="8" height="3" rx="1.5" fill="#a855f7" transform="rotate(-10,140,175)"/>
+          <rect x="175" y="185" width="8" height="3" rx="1.5" fill="#34d399" transform="rotate(25,175,185)"/>
+          <!-- Hearts decoration -->
+          <text x="78"  y="145" font-size="12" fill="white" opacity="0.85">♥</text>
+          <text x="108" y="148" font-size="10" fill="white" opacity="0.85">♥</text>
+          <text x="155" y="143" font-size="12" fill="white" opacity="0.85">♥</text>
+          <text x="183" y="147" font-size="10" fill="white" opacity="0.85">♥</text>
+          <!-- Stars on middle tier -->
+          <text x="90"  y="135" font-size="11" fill="#ffe4f0">★</text>
+          <text x="145" y="133" font-size="11" fill="#ffe4f0">★</text>
+          <!-- Candle -->
+          <rect x="124" y="34" width="12" height="32" rx="4" fill="#ffe082"/>
+          <rect x="124" y="34" width="12" height="10" rx="3" fill="#ffd54f"/>
+          <!-- Wick -->
+          <line x1="130" y1="34" x2="130" y2="26" stroke="#555" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Flame group -->
+          <g id="flame-group">
+            <ellipse id="flame-outer" cx="130" cy="20" rx="7" ry="11" fill="#ffb347" opacity="0.85"/>
+            <ellipse id="flame-inner" cx="130" cy="22" rx="4" ry="7"  fill="#ff6b00"/>
+            <ellipse id="flame-core"  cx="130" cy="24" rx="2" ry="4"  fill="#fff176"/>
+          </g>
+        </svg>
+      </div>
+
+      <p class="slide-sub">🎤 Blow into your microphone to blow out the candle!</p>
+      <button class="btn-secondary" id="btn-mic">🎤 Enable Microphone</button>
+      <div id="blow-hint" class="hint-text" style="display:none">Listening… blow now! 💨</div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       SLIDE 3 – MAKE A WISH
+  ================================================ -->
+  <section class="slide" id="slide-3">
+    <div class="slide-inner">
+      <div class="wish-scene" aria-hidden="true">
+        <!-- Heart-shaped tree (SVG) -->
+        <svg class="heart-tree" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+          <!-- Trunk -->
+          <rect x="90" y="170" width="20" height="60" rx="8" fill="#c97b5a"/>
+          <rect x="95" y="185" width="10" height="45" rx="5" fill="#b5673e"/>
+          <!-- Roots -->
+          <path d="M90,225 Q70,235 55,225" fill="none" stroke="#c97b5a" stroke-width="5" stroke-linecap="round"/>
+          <path d="M110,225 Q130,235 145,225" fill="none" stroke="#c97b5a" stroke-width="5" stroke-linecap="round"/>
+          <!-- Heart foliage -->
+          <path d="M100,170 C100,170 60,155 60,115 C60,90 80,75 100,95 C120,75 140,90 140,115 C140,155 100,170 100,170 Z" fill="#f06292"/>
+          <path d="M100,165 C100,165 68,152 68,118 C68,98 82,86 100,102 C118,86 132,98 132,118 C132,152 100,165 100,165 Z" fill="#e91e8c" opacity="0.5"/>
+          <!-- Little flowers on tree -->
+          <circle cx="82"  cy="120" r="5" fill="#fff9c4"/>
+          <circle cx="100" cy="108" r="5" fill="#fff9c4"/>
+          <circle cx="118" cy="122" r="5" fill="#fff9c4"/>
+          <circle cx="92"  cy="138" r="4" fill="#ffe0f0"/>
+          <circle cx="110" cy="136" r="4" fill="#ffe0f0"/>
+        </svg>
+      </div>
+      <h2 class="slide-title wish-title">Close your eyes and<br/>make a wish...</h2>
+      <div class="stars-row">⭐ 🌟 ✨ 🌟 ⭐</div>
+      <button class="btn-glow" id="btn-wish">💫 I Made My Wish</button>
+    </div>
+  </section>
+
+  <!-- ================================================
+       SLIDE 4 – BOUQUET
+  ================================================ -->
+  <section class="slide" id="slide-4">
+    <div class="slide-inner">
+      <h2 class="slide-title">For You, Ashu 💐</h2>
+
+      <div class="bouquet-wrap" aria-label="Rose bouquet">
+        <svg class="bouquet-svg" viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg">
+          <!-- Stems -->
+          <line x1="100" y1="290" x2="130" y2="190" stroke="#4caf50" stroke-width="4" stroke-linecap="round"/>
+          <line x1="160" y1="295" x2="160" y2="185" stroke="#43a047" stroke-width="5" stroke-linecap="round"/>
+          <line x1="220" y1="290" x2="190" y2="190" stroke="#4caf50" stroke-width="4" stroke-linecap="round"/>
+          <line x1="80"  y1="295" x2="115" y2="210" stroke="#66bb6a" stroke-width="3" stroke-linecap="round"/>
+          <line x1="240" y1="295" x2="205" y2="210" stroke="#66bb6a" stroke-width="3" stroke-linecap="round"/>
+          <!-- Leaves -->
+          <ellipse cx="120" cy="230" rx="18" ry="9" fill="#66bb6a" transform="rotate(-30,120,230)"/>
+          <ellipse cx="200" cy="230" rx="18" ry="9" fill="#43a047" transform="rotate(30,200,230)"/>
+          <!-- Ribbon -->
+          <path d="M100,285 Q160,270 220,285 Q160,300 100,285 Z" fill="#f48fb1"/>
+          <ellipse cx="160" cy="280" rx="14" ry="8" fill="#f06292"/>
+          <!-- Roses - center front -->
+          <g class="rose" id="rose-c" transform="translate(160,160)">
+            <circle r="32" fill="#e91e63"/>
+            <circle r="24" fill="#ec407a"/>
+            <circle r="17" fill="#f06292"/>
+            <circle r="11" fill="#f48fb1"/>
+            <circle r="6"  fill="#fce4ec"/>
+          </g>
+          <!-- Rose left -->
+          <g class="rose" id="rose-l" transform="translate(105,175)">
+            <circle r="26" fill="#c62828"/>
+            <circle r="19" fill="#d32f2f"/>
+            <circle r="13" fill="#ef5350"/>
+            <circle r="8"  fill="#ef9a9a"/>
+            <circle r="4"  fill="#ffcdd2"/>
+          </g>
+          <!-- Rose right -->
+          <g class="rose" id="rose-r" transform="translate(215,175)">
+            <circle r="26" fill="#ad1457"/>
+            <circle r="19" fill="#c2185b"/>
+            <circle r="13" fill="#e91e63"/>
+            <circle r="8"  fill="#f48fb1"/>
+            <circle r="4"  fill="#fce4ec"/>
+          </g>
+          <!-- Small roses behind -->
+          <g class="rose" id="rose-bl" transform="translate(80,200)">
+            <circle r="20" fill="#b71c1c"/>
+            <circle r="14" fill="#c62828"/>
+            <circle r="9"  fill="#ef5350"/>
+            <circle r="5"  fill="#ffcdd2"/>
+          </g>
+          <g class="rose" id="rose-br" transform="translate(240,200)">
+            <circle r="20" fill="#880e4f"/>
+            <circle r="14" fill="#ad1457"/>
+            <circle r="9"  fill="#e91e63"/>
+            <circle r="5"  fill="#fce4ec"/>
+          </g>
+        </svg>
+      </div>
+
+      <p class="slide-quote">"Every flower reminds me of your beautiful smile."</p>
+      <p class="slide-quote small">Happy Birthday Ashu ❤️</p>
+      <button class="btn-glow" id="btn-bouquet">Continue →</button>
+    </div>
+  </section>
+
+  <!-- ================================================
+       SLIDE 5 – ENVELOPE
+  ================================================ -->
+  <section class="slide" id="slide-5">
+    <div class="slide-inner">
+      <h2 class="slide-title">A Letter For You 💌</h2>
+      <p class="slide-sub">Click the envelope to open it</p>
+
+      <div class="envelope-wrap" id="envelope-wrap" role="button" tabindex="0" aria-label="Open envelope">
+        <div class="envelope" id="envelope">
+          <!-- Flap -->
+          <div class="env-flap" id="env-flap">
+            <div class="env-flap-inner"></div>
+          </div>
+          <!-- Body -->
+          <div class="env-body">
+            <div class="env-heart">❤️</div>
+          </div>
+          <!-- Letter sliding out -->
+          <div class="letter-paper" id="letter-paper">
+            <p>💌</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       SLIDE 6 – BIRTHDAY LETTER
+  ================================================ -->
+  <section class="slide" id="slide-6">
+    <div class="slide-inner">
+      <div class="letter-card">
+        <div class="letter-header">
+          <span>💌</span> A Special Letter <span>💌</span>
+        </div>
+        <div class="letter-body" id="letter-text"></div>
+        <div class="letter-footer">With lots of love ❤️</div>
+      </div>
+      <button class="btn-glow" id="btn-letter" style="display:none">Next Surprise 🎁</button>
+    </div>
+  </section>
+
+  <!-- ================================================
+       SLIDE 7 – GIFT BOX
+  ================================================ -->
+  <section class="slide" id="slide-7">
+    <div class="slide-inner">
+      <h2 class="slide-title">A Gift For You! 🎁</h2>
+      <p class="slide-sub">Click the gift to open it</p>
+
+      <div class="gift-wrap" id="gift-wrap" role="button" tabindex="0" aria-label="Open gift box">
+        <svg class="gift-svg" id="gift-svg" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+          <!-- Box body -->
+          <rect x="20" y="100" width="160" height="110" rx="8" fill="#f48fb1"/>
+          <rect x="20" y="100" width="160" height="110" rx="8" fill="url(#gift-grad)"/>
+          <!-- Box lid -->
+          <g id="gift-lid">
+            <rect x="10" y="78" width="180" height="32" rx="6" fill="#e91e63"/>
+            <rect x="10" y="78" width="180" height="32" rx="6" fill="url(#lid-grad)"/>
+          </g>
+          <!-- Ribbon vertical -->
+          <rect x="88" y="78" width="24" height="132" rx="4" fill="#c2185b" opacity="0.7"/>
+          <!-- Ribbon horizontal on lid -->
+          <rect x="10" y="88" width="180" height="12" rx="4" fill="#c2185b" opacity="0.7"/>
+          <!-- Bow -->
+          <g id="gift-bow">
+            <ellipse cx="100" cy="70" rx="28" ry="14" fill="#ad1457" transform="rotate(-30,100,70)"/>
+            <ellipse cx="100" cy="70" rx="28" ry="14" fill="#c2185b" transform="rotate(30,100,70)"/>
+            <circle  cx="100" cy="70" r="10" fill="#e91e63"/>
+          </g>
+          <defs>
+            <linearGradient id="gift-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%"   stop-color="#f8bbd0"/>
+              <stop offset="100%" stop-color="#f48fb1"/>
+            </linearGradient>
+            <linearGradient id="lid-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%"   stop-color="#f06292"/>
+              <stop offset="100%" stop-color="#e91e63"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       SLIDE 8 – BUNNY AND BEAR
+  ================================================ -->
+  <section class="slide" id="slide-8">
+    <div class="slide-inner">
+      <h2 class="slide-title">Sending You a Big Hug! 🤗</h2>
+
+      <div class="duo-wrap" aria-label="Bunny and Bear hugging">
+        <svg class="duo-svg" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+          <!-- ===== BEAR (left) ===== -->
+          <!-- Bear ears -->
+          <circle cx="82"  cy="62" r="18" fill="#c8a882"/>
+          <circle cx="82"  cy="62" r="11" fill="#e8c8a4"/>
+          <circle cx="118" cy="58" r="18" fill="#c8a882"/>
+          <circle cx="118" cy="58" r="11" fill="#e8c8a4"/>
+          <!-- Bear head -->
+          <ellipse cx="100" cy="88" rx="40" ry="36" fill="#c8a882"/>
+          <!-- Bear face -->
+          <ellipse cx="100" cy="98" rx="20" ry="14" fill="#e8c8a4"/>
+          <!-- Bear eyes -->
+          <circle cx="88"  cy="82" r="6" fill="#3e2723"/>
+          <circle cx="112" cy="82" r="6" fill="#3e2723"/>
+          <circle cx="90"  cy="80" r="2" fill="white"/>
+          <circle cx="114" cy="80" r="2" fill="white"/>
+          <!-- Bear nose -->
+          <ellipse cx="100" cy="95" rx="7" ry="5" fill="#795548"/>
+          <!-- Bear smile -->
+          <path d="M93,100 Q100,107 107,100" fill="none" stroke="#795548" stroke-width="2" stroke-linecap="round"/>
+          <!-- Bear body -->
+          <ellipse cx="100" cy="178" rx="50" ry="58" fill="#c8a882"/>
+          <!-- Bear tummy -->
+          <ellipse cx="100" cy="180" rx="30" ry="36" fill="#e8c8a4"/>
+          <!-- Bear left arm reaching right -->
+          <path d="M58,155 Q30,170 45,200 Q60,190 70,175" fill="#c8a882"/>
+          <!-- Bear right arm reaching to bunny -->
+          <path d="M142,155 Q175,165 180,185 Q165,200 155,185 Q148,172 142,160" fill="#c8a882"/>
+          <!-- Bear legs -->
+          <ellipse cx="80"  cy="230" rx="22" ry="14" fill="#c8a882"/>
+          <ellipse cx="120" cy="232" rx="22" ry="14" fill="#c8a882"/>
+
+          <!-- ===== BUNNY (right) ===== -->
+          <!-- Bunny ears -->
+          <ellipse cx="200" cy="48" rx="10" ry="28" fill="#f8bbd0"/>
+          <ellipse cx="200" cy="48" rx="5"  ry="20" fill="#f48fb1"/>
+          <ellipse cx="228" cy="44" rx="10" ry="28" fill="#f8bbd0"/>
+          <ellipse cx="228" cy="44" rx="5"  ry="20" fill="#f48fb1"/>
+          <!-- Bunny head -->
+          <ellipse cx="214" cy="90" rx="36" ry="32" fill="#fce4ec"/>
+          <!-- Bunny face -->
+          <ellipse cx="214" cy="100" rx="18" ry="12" fill="white"/>
+          <!-- Bunny eyes -->
+          <circle cx="204" cy="85" r="5" fill="#880e4f"/>
+          <circle cx="224" cy="85" r="5" fill="#880e4f"/>
+          <circle cx="205" cy="83" r="1.5" fill="white"/>
+          <circle cx="225" cy="83" r="1.5" fill="white"/>
+          <!-- Bunny nose -->
+          <ellipse cx="214" cy="97" rx="5" ry="3.5" fill="#f48fb1"/>
+          <!-- Bunny whiskers -->
+          <line x1="195" y1="97" x2="209" y2="99" stroke="#f9a8c9" stroke-width="1.2"/>
+          <line x1="195" y1="102" x2="209" y2="101" stroke="#f9a8c9" stroke-width="1.2"/>
+          <line x1="219" y1="99" x2="233" y2="97" stroke="#f9a8c9" stroke-width="1.2"/>
+          <line x1="219" y1="101" x2="233" y2="102" stroke="#f9a8c9" stroke-width="1.2"/>
+          <!-- Bunny smile -->
+          <path d="M208,103 Q214,110 220,103" fill="none" stroke="#f48fb1" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Bunny body -->
+          <ellipse cx="214" cy="178" rx="44" ry="55" fill="#fce4ec"/>
+          <!-- Bunny tummy -->
+          <ellipse cx="214" cy="180" rx="26" ry="33" fill="white"/>
+          <!-- Bunny left arm reaching to bear -->
+          <path d="M176,155 Q145,165 142,185 Q155,198 165,185 Q170,170 176,160" fill="#fce4ec"/>
+          <!-- Bunny right arm -->
+          <path d="M252,155 Q278,168 265,198 Q250,190 246,175" fill="#fce4ec"/>
+          <!-- Bunny legs -->
+          <ellipse cx="198" cy="228" rx="20" ry="13" fill="#fce4ec"/>
+          <ellipse cx="230" cy="230" rx="20" ry="13" fill="#fce4ec"/>
+          <!-- Bunny tail -->
+          <circle cx="256" cy="190" r="12" fill="white"/>
+
+          <!-- Floating hearts between them -->
+          <text x="148" y="140" font-size="18" fill="#e91e63" opacity="0.9">♥</text>
+          <text x="155" y="120" font-size="12" fill="#f06292" opacity="0.7">♥</text>
+          <text x="162" y="158" font-size="14" fill="#f48fb1" opacity="0.8">♥</text>
+        </svg>
+      </div>
+
+      <p class="slide-quote">"Sending you the biggest hug!"</p>
+      <p class="slide-quote small">Happy Birthday Ashu ❤️</p>
+      <button class="btn-glow" id="btn-hug">Almost There! 🎉</button>
+    </div>
+  </section>
+
+  <!-- ================================================
+       SLIDE 9 – QR CODE
+  ================================================ -->
+  <section class="slide" id="slide-9">
+    <div class="slide-inner">
+      <h2 class="slide-title">A Special Surprise 💝</h2>
+
+      <div class="qr-heart-wrap" aria-label="QR code inside a heart">
+        <svg class="qr-heart-svg" viewBox="0 0 260 240" xmlns="http://www.w3.org/2000/svg">
+          <!-- Heart shape -->
+          <path id="heart-path" d="M130,210 C130,210 30,155 30,90 C30,55 55,35 85,35 C105,35 120,48 130,60 C140,48 155,35 175,35 C205,35 230,55 230,90 C230,155 130,210 130,210 Z" fill="#e91e63"/>
+          <path d="M130,200 C130,200 42,148 42,90 C42,62 64,47 85,47 C108,47 122,61 130,73 C138,61 152,47 175,47 C196,47 218,62 218,90 C218,148 130,200 130,200 Z" fill="#f06292" opacity="0.5"/>
+          <!-- QR code region (white box) -->
+          <rect x="80" y="60" width="100" height="100" rx="8" fill="white"/>
+          <!-- QR finder patterns (top-left) -->
+          <rect x="86"  y="66"  width="28" height="28" rx="3" fill="#333"/>
+          <rect x="90"  y="70"  width="20" height="20" rx="2" fill="white"/>
+          <rect x="93"  y="73"  width="14" height="14" rx="1" fill="#333"/>
+          <!-- QR finder pattern (top-right) -->
+          <rect x="146" y="66"  width="28" height="28" rx="3" fill="#333"/>
+          <rect x="150" y="70"  width="20" height="20" rx="2" fill="white"/>
+          <rect x="153" y="73"  width="14" height="14" rx="1" fill="#333"/>
+          <!-- QR finder pattern (bottom-left) -->
+          <rect x="86"  y="126" width="28" height="28" rx="3" fill="#333"/>
+          <rect x="90"  y="130" width="20" height="20" rx="2" fill="white"/>
+          <rect x="93"  y="133" width="14" height="14" rx="1" fill="#333"/>
+          <!-- Data modules (decorative) -->
+          <rect x="120" y="66"  width="7" height="7" rx="1" fill="#333"/>
+          <rect x="130" y="66"  width="7" height="7" rx="1" fill="#333"/>
+          <rect x="120" y="76"  width="7" height="7" rx="1" fill="#333"/>
+          <rect x="120" y="86"  width="7" height="7" rx="1" fill="#333"/>
+          <rect x="130" y="86"  width="7" height="7" rx="1" fill="#333"/>
+          <rect x="120" y="96"  width="7" height="7" rx="1" fill="#333"/>
+          <rect x="130" y="96"  width="7" height="7" rx="1" fill="#333"/>
+          <rect x="146" y="100" width="7" height="7" rx="1" fill="#333"/>
+          <rect x="156" y="100" width="7" height="7" rx="1" fill="#333"/>
+          <rect x="146" y="110" width="7" height="7" rx="1" fill="#333"/>
+          <rect x="156" y="110" width="7" height="7" rx="1" fill="#333"/>
+          <rect x="166" y="110" width="7" height="7" rx="1" fill="#333"/>
+          <rect x="120" y="126" width="7" height="7" rx="1" fill="#333"/>
+          <rect x="130" y="126" width="7" height="7" rx="1" fill="#333"/>
+          <rect x="140" y="126" width="7" height="7" rx="1" fill="#333"/>
+          <rect x="120" y="136" width="7" height="7" rx="1" fill="#333"/>
+          <rect x="140" y="136" width="7" height="7" rx="1" fill="#333"/>
+          <rect x="120" y="146" width="7" height="7" rx="1" fill="#333"/>
+          <rect x="130" y="146" width="7" height="7" rx="1" fill="#333"/>
+          <rect x="140" y="146" width="7" height="7" rx="1" fill="#333"/>
+          <!-- Center heart in QR -->
+          <text x="130" y="120" font-size="14" fill="#e91e63" text-anchor="middle">♥</text>
+        </svg>
+      </div>
+
+      <p class="slide-quote">"Scan this with love ❤️"</p>
+      <p class="slide-sub small-sub">A little something special is waiting for you!</p>
+      <button class="btn-glow" id="btn-qr">See the Grand Finale! 🎊</button>
+    </div>
+  </section>
+
+  <!-- ================================================
+       SLIDE 10 – FINAL CELEBRATION
+  ================================================ -->
+  <section class="slide" id="slide-10">
+    <div class="slide-inner finale-inner">
+      <div class="finale-balloons" aria-hidden="true" id="balloons-layer"></div>
+
+      <div class="finale-text">
+        <h1 class="finale-title">🎉 Happy Birthday Ashu 🎉</h1>
+        <p class="finale-line">May all your dreams come true.</p>
+        <p class="finale-line">Stay happy. Keep smiling.</p>
+        <p class="finale-line">Have an amazing year ahead! 🌟</p>
+      </div>
+
+      <!-- Mini bunny & bear dancing -->
+      <div class="dance-duo" aria-hidden="true">
+        <div class="dancer bear-dancer">🐻</div>
+        <div class="dancer bunny-dancer">🐰</div>
+      </div>
+
+      <!-- Floating hearts overlay -->
+      <div id="finale-hearts" aria-hidden="true"></div>
+
+      <button class="btn-glow restart-btn" id="btn-restart">🔄 Play Again</button>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE PROGRESS DOTS ===== -->
+  <nav class="progress-dots" aria-label="Slide navigation">
+    <button class="dot active" data-slide="1" aria-label="Slide 1"></button>
+    <button class="dot" data-slide="2"  aria-label="Slide 2"></button>
+    <button class="dot" data-slide="3"  aria-label="Slide 3"></button>
+    <button class="dot" data-slide="4"  aria-label="Slide 4"></button>
+    <button class="dot" data-slide="5"  aria-label="Slide 5"></button>
+    <button class="dot" data-slide="6"  aria-label="Slide 6"></button>
+    <button class="dot" data-slide="7"  aria-label="Slide 7"></button>
+    <button class="dot" data-slide="8"  aria-label="Slide 8"></button>
+    <button class="dot" data-slide="9"  aria-label="Slide 9"></button>
+    <button class="dot" data-slide="10" aria-label="Slide 10"></button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
